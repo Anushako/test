@@ -33,41 +33,47 @@ def night_window(pid, x0, y0, x1, y1):
     return "".join(s)
 
 
+def bed_side(ymat, x1=1050):
+    """Side view of the big bed, headboard on the left."""
+    return (SK(f"M 30 {ymat-230} L 72 {ymat-230} L 72 1060 L 30 1060 Z", 3, MID)
+            + SK(f"M 72 {ymat} L {x1} {ymat} L {x1} {ymat+90} L 72 {ymat+90} Z", 3, "#f3f0e8")
+            + SK(f"M 72 {ymat+90} L {x1} {ymat+90} L {x1} 1060 L 72 1060 Z", 3, LIGHT))
+
+
+def stripes_blanket(d, ys, x0, x1):
+    out = [SK(d, 3, LIGHT)]
+    for y in ys:
+        out.append(P(f"M {x0} {y} Q {(x0+x1)/2} {y-14} {x1} {y}", 1.6, op=0.55))
+    return "".join(out)
+
+
 def n1p1(pid):
     pal = Pal(pid)
     s = [floor(880), night_window(pid, 640, 170, 880, 390), wall_clock(470, 330, 46, 2, 0)]
-    # bed
-    s.append(SK("M 30 560 L 70 560 L 70 1060 L 30 1060 Z", 3, MID))
-    s.append(SK("M 30 760 L 700 760 L 700 860 L 30 860 Z", 3, "#f3f0e8"))
-    s.append(SK("M 30 860 L 700 860 L 700 1060 L 30 1060 Z", 3, LIGHT))
-    s.append(E(190, 742, 140, 42, 3, "#ffffff", ghost=True))
-    head = amma_ponytail(pal, 1) + amma_head(pal, eyes="wide", brows="worried", mouth="flat", gaze=(0, 6))
-    s.append(G(head, 200, 690, 0.82, rot=-80))
-    bl = "M 262 770 C 250 700 300 650 380 652 C 500 650 620 660 690 700 L 700 772 Z"
-    s.append(SK(bl, 3, FILL))
-    s.append(P("M 280 740 Q 330 712 400 712", 1.6, op=0.6))
-    for (x, y) in [(380, 700), (480, 690), (580, 710), (440, 740), (640, 740)]:
-        s.append(SK(star(x, y, 10), 1.4, LIGHT, ghost=False))
-    # crib with Sithara
-    s.append(crib_back(740, 1040, 600, 760, pal))
-    s.append(sithara_lying(pal, 800, 712, 0.42, dict(eyes="sleep", mouth="paci")))
-    s.append(crib_front(740, 1040, 600, 800, pal, gap=(760, 860)))
+    s.append(bed_side(760, 960))
+    s.append(E(210, 712, 150, 44, 3, "#ffffff", ghost=True))
+    head = amma_ponytail(pal, 1) + amma_head(pal, eyes="wide", brows="worried", mouth="flat", gaze=(-4, 7))
+    s.append(G(head, 220, 650, 0.85, rot=-80))
+    bl = "M 296 766 C 290 676 360 600 470 600 C 640 596 840 630 950 700 L 956 766 Z"
+    s.append(stripes_blanket(bl, (650, 690, 730), 330, 940))
+    s.append(sithara_lying(pal, 372, 728, 0.46, dict(eyes="sleep", mouth="paci")))
     s.append(night())
-    html = caption(46, 46, 560, "Nobody told me I’d keep checking if she’s still breathing…", 36) + handle_tag()
+    html = caption(46, 46, 560, "Nobody told me I’d be checking if she’s okay…", 38) + handle_tag()
     return svg_wrap(pid, "".join(s)), html
 
 
 def n1p2(pid):
     pal = Pal(pid)
-    s = [floor(940), wall_clock(170, 330, 46, 2, 5)]
-    AX, AY, AS = 640, 400, 0.95
+    s = [floor(940), wall_clock(820, 300, 46, 2, 5)]
+    AX, AY, AS = 640, 430, 0.92
     s.append(G(amma_ponytail(pal, 1) + amma_bust(pal, 520)
-               + amma_head(pal, eyes="wide", brows="worried", mouth="flat", gaze=(-6, 7)) + messy(), AX, AY, AS))
-    s.append(crib_back(160, 920, 640, 860, pal))
-    s.append(sithara_lying(pal, 360, 800, 0.8, dict(eyes="sleep", mouth="paci")))
-    s.append(tube2(AX - 150 * AS, AY + 300 * AS, 452, 740, 42 * AS, 36 * AS))
-    s.append(G(hand2(grip=False), 452, 740, 0.95, rot=125))
-    s.append(crib_front(160, 920, 640, 900, pal, gap=(250, 520)))
+               + amma_head(pal, eyes="wide", brows="worried", mouth="flat", gaze=(-6, 7)) + messy(), AX, AY, AS, rot=-8))
+    s.append(bed_side(840))
+    bl = "M 420 846 C 430 770 540 736 660 738 C 820 736 960 760 1050 800 L 1050 846 Z"
+    s.append(stripes_blanket(bl, (780, 810), 470, 1040))
+    s.append(sithara_lying(pal, 330, 790, 0.75, dict(eyes="sleep", mouth="paci")))
+    s.append(tube2(520, 700, 446, 736, 40, 34))
+    s.append(G(hand2(grip=False), 446, 736, 0.9, rot=140))
     s.append(night())
     html = caption(46, 46, 470, "…every. five. minutes.", 40) + handle_tag()
     return svg_wrap(pid, "".join(s)), html
@@ -75,24 +81,26 @@ def n1p2(pid):
 
 def n1p3(pid):
     pal = Pal(pid)
-    s = [floor(940), window(pid, 420, 150, 640, 360, "clear", curtains=False)]
-    s.append(C(530, 210, 30, w=2.4, fill=FILL))
-    AX, AY, AS = 300, 430, 0.88
-    g = (amma_ponytail(pal, -1) + amma_arm_down(pal, -1) + amma_body(pal, (1075 - AY) / AS)
-         + amma_sleeve(pal, -1) + amma_sleeve(pal, 1)
+    s = [window(pid, 420, 130, 640, 340, "clear", curtains=False), C(530, 190, 30, w=2.4, fill=FILL)]
+    s.append(SK("M 30 560 Q 540 500 1050 560 L 1050 840 L 30 840 Z", 3, MID))
+    s.append(SK("M 30 820 L 1050 820 L 1050 1060 L 30 1060 Z", 3, "#f3f0e8"))
+    AX, AY, AS = 330, 450, 0.9
+    g = (amma_ponytail(pal, -1) + amma_bust(pal, 520)
          + amma_head(pal, eyes="tired", brows="worried", mouth="flat", gaze=(4, 2)) + messy()
          + tube2(170, 330, 96, 250, 42, 36) + G(mug(), 58, 214, 1.1)
-         + G(hand2(grip=True), 96, 250, 1.0, rot=200, flip=False))
+         + G(hand2(grip=True), 96, 250, 1.0, rot=200))
     s.append(G(g, AX, AY, AS))
-    SX, SY, SS = 830, 600, 0.7
-    s.append(crib_back(640, 1040, 660, SY + 272 * SS, pal))
+    SX, SS = 790, 0.72
+    SY = 900 - 272 * SS
     arms = s_arm(-78, 104, -140, -30) + s_arm(78, 104, 140, -30)
     s.append(G(sithara_seated(pal, arms="none") + sithara_head(pal, eyes="proud", mouth="smile") + arms, SX, SY, SS))
-    s.append(crib_front(640, 1040, int(SY + 157 * SS), int(SY + 272 * SS + 40), pal))
-    for (x, y, r) in [(700, 470, 18), (960, 460, 14), (980, 560, 10)]:
+    bl = ("M 30 1060 L 30 840 C 120 800 300 790 460 806 C 560 816 640 850 700 868 "
+          "C 800 856 960 850 1050 860 L 1050 1060 Z")
+    s.append(stripes_blanket(bl, (900, 960, 1020), 40, 1040))
+    for (x, y, r) in [(680, 520, 18), (930, 500, 14), (960, 620, 10)]:
         s.append(sparkle(x, y, r, 2.4))
     html = (caption(560, 46, 470, "Her: 8 hours of sleep.", 38)
-            + caption(46, 900, 330, "Me: 0.", 40) + handle_tag())
+            + caption(46, 940, 330, "Me: 0.", 40) + handle_tag())
     return svg_wrap(pid, "".join(s)), html
 
 

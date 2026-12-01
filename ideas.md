@@ -27,4 +27,4 @@ The main inbox is the project doc `claude/nobodytoldamma-ideas.md`. Use this fil
 - The Coconut: she screams until they move off a park bench; a coconut lands there.
 
 ## Used
-- 2026-12-01: Checking if she's breathing every five minutes (launch post).
+- 2026-12-01: Checking if she's okay every five minutes (launch post).

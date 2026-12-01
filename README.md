@@ -57,7 +57,7 @@ Reels are silent (Buffer can't add Instagram music); the title sits above the pa
 
 - **Amma**: loose white T-shirt with a small heart, jeans, ponytail with hair tie, small bindi, hoop earrings. `amma_head`, `amma_bust`, `amma_body`, `amma_ponytail`, `amma_hold` (holding Sithara). Tired look: `eyes="tired"` plus messy hair strands (`launch.messy()`).
 - **Nanna**: dark grey ringer T-shirt with white neck and sleeve trims, jeans, glasses, moustache, stubble. `tha_head`, `nanna_bust`, `nanna_full`.
-- **Sithara**: 18-month-old, top-knot tuft, small bindi, white onesie with a star. `sithara_head`, `sithara_seated`, `sithara_lying`, `sithara_hero` (cape).
+- **Sithara**: 18-month-old, top-knot tuft, small bindi, white onesie with a star. She co-sleeps with Amma in the big bed (no crib) in the mom comics. `sithara_head`, `sithara_seated`, `sithara_lying`, `sithara_hero` (cape).
 - Props in `kit.py` / `kit2.py`: sofa, window, TV, kitchen, high chair, crib, phone, balcony, monkey, tanker, vegetable cart and more. `eps.py` / `eps2.py` show full episodes built from them.
 
 ## Drawing and checking
