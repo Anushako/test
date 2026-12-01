@@ -316,6 +316,10 @@ def anu_head(pal, gaze=(0, 0), brows="normal", mouth="smile", eyes="open", earri
         for sx in (-1, 1):
             ex = 33 * sx
             out.append(P(f"M {ex-18} 0 Q {ex} 10 {ex+18} 0", 3.4))
+    elif eyes == "squeeze":
+        for sx in (-1, 1):
+            ex = 33 * sx
+            out.append(P(f"M {ex+16*sx} -8 L {ex-14*sx} 2 L {ex+16*sx} 12", 3.6))
     elif eyes == "tired":
         for sx in (-1, 1):
             ex = 33 * sx
@@ -344,6 +348,9 @@ def anu_head(pal, gaze=(0, 0), brows="normal", mouth="smile", eyes="open", earri
         out.append(SK("M -22 58 Q 0 86 22 58 Q 0 64 -22 58 Z", 2.6, INK, ghost=False))
     elif mouth == "flat":
         out.append(P("M -15 64 Q 0 66 15 63", 3))
+    elif mouth == "grimace":
+        out.append(SK("M -24 56 L 24 56 Q 28 66 24 76 L -24 76 Q -28 66 -24 56 Z", 2.6, "#ffffff", ghost=False))
+        out.append(P("M -24 66 L 24 66 M -12 56 L -12 76 M 0 56 L 0 76 M 12 56 L 12 76", 1.6))
     elif mouth == "gasp":
         out.append(E(0, 66, 12, 16, 2.8, INK))
     elif mouth == "agape":
@@ -624,10 +631,10 @@ def tha_arm_down(pal, sx, b):
     return "".join(out)
 
 
-def sithara_seated(pal, arms="sides"):
+def sithara_seated(pal, arms="sides", legs=(-1, 1)):
     """Legs dangling, rounded onesie, hands clasped on tummy. Head drawn separately at 0,0."""
     out = []
-    for sx in (-1, 1):
+    for sx in legs:
         out.append(tube2(sx * 44, 240, sx * 50, 340, 46, 40))
         out.append(E(sx * 54, 350, 27, 15, 2.8, FILL))
         out.append(P(f"M {sx*54 - 14} 360 Q {sx*54} 366 {sx*54 + 14} 360", 1.4, op=0.6))

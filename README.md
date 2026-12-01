@@ -24,6 +24,9 @@ The code expects to live in `/home/claude/sithara` and renders with headless Chr
 
 ## What to post: by weekday (Asia/Kolkata)
 
+**Launch phase, until Sunday 2026-12-20: more Reels for reach.** Use this calendar instead of the table below: Sunday, Monday, Tuesday, Thursday, Friday = **Reel**; Wednesday = "Nobody told me" carousel; Saturday = Sithara Saturday (carousel). From 2026-12-21, switch to the table below unless Anusha has said otherwise. On 2026-12-21, mention in the run summary that the launch phase ended, with Buffer metrics for Reels vs carousels (`get_aggregated_post_metrics`).
+
+
 | Day | Post |
 |---|---|
 | Sunday | "Nobody told me" comic (carousel) |
