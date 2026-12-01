@@ -37,7 +37,14 @@ The code expects to live in `/home/claude/sithara` and renders with headless Chr
 Check `log.md` first. If today already has a draft, stop and report that.
 
 ### Sithara Saturday
-Post the next episode folder under `episodes/sithara/` that is not yet in `log.md`, in folder-number order. Upload its JPEGs in order as a carousel. Folders 05 and 06 are drafts Anusha hasn't confirmed: before using them, say so in the run summary. When all are used, draw a new 6-panel episode (cover from `panel1(pid, "<Episode name>", width)` + 5 story panels), using an idea tagged Sithara from the inbox.
+Post the next episode folder under `episodes/sithara/` that is not in `log.md` and not on hold, in folder-number order. Upload its JPEGs in order as a carousel.
+
+**On hold until Anusha confirms (skip them):**
+- `01-the-car-door`: may need redrawing with Sithara in a car seat in the back.
+- `03-nap-time`: shows a crib; she co-sleeps, so it may need the big bed instead.
+- `05-the-bank-call`, `06-nannas-famous-pappu`: early drafts she hasn't approved.
+
+When nothing is left that isn't on hold, draw a new 6-panel episode (cover from `panel1(pid, "<Episode name>", width)` + 5 story panels) using an idea tagged Sithara from the inbox, and mention the held episodes in the run summary.
 
 Sithara rules: 18-month-old who can't talk; secret superhero nobody knows about; she always saves the day on purpose; every episode ends with her smirking at the reader (`eyes="smirk", brows="smirk", mouth="smirk"`) while Amma/Nanna are baffled or unaware. Set up a small visual clue early that shows she knew.
 
