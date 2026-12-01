@@ -65,12 +65,17 @@ An idea marked "single comic" is ONE square panel with everything in it, not a s
 1. Anusha's ideas come first. If the Projects tool is available, read the project doc `claude/nobodytoldamma-ideas.md` and take the oldest idea under "Your ideas"; when done, move it to "Used" with the date. Otherwise use `ideas.md` in this branch the same way.
 2. If she has none, use the backup ideas, then invent new ones. Never repeat a topic already in `log.md`.
 
-## Engagement loop: learn what works
+## Engagement loop: weekly review of what's working and what isn't
 
-- `performance.md` holds what's working. Read it before choosing today's idea: when two ideas are equally good, pick the one closer to a topic or format that's working.
-- **Every Sunday run** (before drawing): `list_posts` for this channel, `status: ["sent"]`, the last 14 days, `includeMetrics: true`. For each post record reactions, comments, shares, saves, reach/impressions and plays where available, and an engagement rate ((reactions + comments + shares + saves) / reach). Update `performance.md`: the metrics table, **What's working** (top 3 topics/formats/hooks, with numbers), **What's not**, and **Try next week** (3 concrete ideas building on the winners). Lean the coming week toward winners, but never use the same topic more than twice in a week.
-- Put a 3-line version of the findings in that run's summary for Anusha.
-- If metrics need the `insights:read` scope and it's missing, say so in the summary and carry on.
+- `performance.md` holds the running history. Read its **What's working** section every day before choosing an idea: when two ideas are equally good, pick the one closer to what's working.
+- **Every Sunday run, before drawing:**
+  1. `list_posts` for this channel, `status: ["sent"]`, the last 21 days, `includeMetrics: true`; also `get_aggregated_post_metrics` for the last 7 days vs the 7 days before. Metrics refresh about once a day, so posts from the last 24 hours are too new to judge: list them but don't rank them.
+  2. Per post, record views, reach, average watch time (Reels), reactions, comments, shares, saves, follows and engagement rate. Tag each post with its traits: topic, Amma comic vs Sithara, single comic vs strip, number of panels, Reel length, hook (first panel), caption question.
+  3. Work out **what's working** (top 3 posts and the traits they share, with numbers) and **what isn't** (bottom 3, and the likely reason). Shares, saves and follows count more than likes: they're what spreads a new account. Don't call a pattern until at least 3 posts share the trait; with fewer, call it "early signal".
+  4. **Act on it:** in the project doc `claude/nobodytoldamma-ideas.md`, move backup ideas that match the winners to the top and mark them ⭐, add 3 new ideas that build on the winners, and drop or rework ideas like the losers. Never reorder or edit "Your ideas" (Anusha's own); just say which of hers fit the pattern. If a format change would help (shorter Reels, more single comics, a different hook), note it in `performance.md` under **Try next week** and follow it.
+  5. Update `performance.md` (metrics table, What's working, What's not, Try next week, follower count trend) and write the same weekly report to the project doc `claude/nobodytoldamma-weekly-report.md`, newest week on top.
+  6. Send Anusha the weekly report as a message: followers gained, best and worst post with numbers, what's working, what isn't, and what changes next week. Keep it phone-sized (under 12 lines).
+- If metrics can't be read (missing `insights:read` scope or an API error), say so in the message and carry on with drawing.
 
 ## Characters (must stay on model)
 
