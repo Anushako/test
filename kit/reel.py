@@ -63,6 +63,11 @@ def end_card(profile):
 def main():
     args = sys.argv[1:]
     profile = None
+    per_s = 3.2
+    if "--per" in args:
+        i = args.index("--per")
+        per_s = float(args[i + 1])
+        args = args[:i] + args[i + 2:]
     if "--end" in args:
         i = args.index("--end")
         profile = args[i + 1]
@@ -70,7 +75,7 @@ def main():
     out, title, panels = args[0], args[1], args[2:]
     tmp = tempfile.mkdtemp()
     imgs = [Image.open(p).convert("RGB") for p in panels]
-    per, fade = int(3.2 * FPS), int(0.4 * FPS)
+    per, fade = int(per_s * FPS), int(0.4 * FPS)
     n = 0
     prev_last = None
     for k, pnl in enumerate(imgs):

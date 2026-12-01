@@ -24,8 +24,7 @@ The code expects to live in `/home/claude/sithara` and renders with headless Chr
 
 ## What to post: by weekday (Asia/Kolkata)
 
-**Launch phase, until Sunday 2026-12-20: more Reels for reach.** Use this calendar instead of the table below: Sunday, Monday, Tuesday, Thursday, Friday = **Reel**; Wednesday = "Nobody told me" carousel; Saturday = Sithara Saturday (carousel). From 2026-12-21, switch to the table below unless Anusha has said otherwise. On 2026-12-21, mention in the run summary that the launch phase ended, with Buffer metrics for Reels vs carousels (`get_aggregated_post_metrics`).
-
+**Launch phase, until Sunday 2026-12-20: Reels only, every day, for reach.** Every post is a Reel, including Sithara Saturday (turn the episode's panels into a Reel with `reel.py`, `--per 2.6`). Keep the panels too, in the same `posts/` folder. From 2026-12-21, switch to the table below unless Anusha has said otherwise, and mention the switch in that run's summary along with how Reels performed.
 
 | Day | Post |
 |---|---|
@@ -57,11 +56,18 @@ Sithara rules: 18-month-old who can't talk; secret superhero nobody knows about;
 ### Reels
 Draw a new 3–4 panel comic (either kind), then:
 `python3 /home/claude/sithara/reel.py posts/YYYY-MM-DD/reel.mp4 "<short title>" p1.png p2.png p3.png --end /home/claude/sithara/nobodytoldamma-profile.png`
-Reels are silent (Buffer can't add Instagram music); the title sits above the panels.
+Reels are silent (Buffer can't add Instagram music); the title sits above the panels. Use `--per 2.6` for quick gags with many panels. Hook: the first panel must make sense on its own in under 2 seconds.
 
 ### Where ideas come from
 1. Anusha's ideas come first. If the Projects tool is available, read the project doc `claude/nobodytoldamma-ideas.md` and take the oldest idea under "Your ideas"; when done, move it to "Used" with the date. Otherwise use `ideas.md` in this branch the same way.
 2. If she has none, use the backup ideas, then invent new ones. Never repeat a topic already in `log.md`.
+
+## Engagement loop: learn what works
+
+- `performance.md` holds what's working. Read it before choosing today's idea: when two ideas are equally good, pick the one closer to a topic or format that's working.
+- **Every Sunday run** (before drawing): `list_posts` for this channel, `status: ["sent"]`, the last 14 days, `includeMetrics: true`. For each post record reactions, comments, shares, saves, reach/impressions and plays where available, and an engagement rate ((reactions + comments + shares + saves) / reach). Update `performance.md`: the metrics table, **What's working** (top 3 topics/formats/hooks, with numbers), **What's not**, and **Try next week** (3 concrete ideas building on the winners). Lean the coming week toward winners, but never use the same topic more than twice in a week.
+- Put a 3-line version of the findings in that run's summary for Anusha.
+- If metrics need the `insights:read` scope and it's missing, say so in the summary and carry on.
 
 ## Characters (must stay on model)
 
