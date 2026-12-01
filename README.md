@@ -84,7 +84,8 @@ Reels are silent (Buffer can't add Instagram music); the title sits above the pa
 
 ## Publishing media and creating the draft
 
-1. Save files to `posts/YYYY-MM-DD/` (`01.jpg`, `02.jpg`… or `reel.mp4`) plus `caption.txt`.
+1. Never overwrite or delete anything already under `posts/` (scheduled posts still point at those files). If today's folder already exists, use `posts/YYYY-MM-DD-b/` instead.
+   Save files to `posts/YYYY-MM-DD/` (`01.jpg`, `02.jpg`… or `reel.mp4`) plus `caption.txt`.
 2. Commit and push to `nobodytoldamma` (`git -C /home/claude/test -c push.negotiate=true push origin nobodytoldamma`).
 3. Check each URL returns HTTP 200: `https://raw.githubusercontent.com/Anushako/test/nobodytoldamma/posts/YYYY-MM-DD/01.jpg`.
 4. `create_post`: `channelId` above, `schedulingType: "automatic"`, `saveToDraft: true`, `mode: "customScheduled"`, `dueAt: "YYYY-MM-DDT20:00:00+05:30"`, `text`: the caption, `metadata.instagram: {type: "post", shouldShareToFeed: true}` for images or `{type: "reel", shouldShareToFeed: true}` for a Reel, `assets`: `[{image: {url, metadata: {altText}}}, …]` or `[{video: {url}}]`. Alt text describes each panel in one sentence.
