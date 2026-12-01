@@ -58,6 +58,9 @@ Draw a new 3–4 panel comic (either kind), then:
 `python3 /home/claude/sithara/reel.py posts/YYYY-MM-DD/reel.mp4 "<short title>" p1.png p2.png p3.png --end /home/claude/sithara/nobodytoldamma-profile.png`
 Reels are silent (Buffer can't add Instagram music); the title sits above the panels. Use `--per 2.6` for quick gags with many panels. Hook: the first panel must make sense on its own in under 2 seconds.
 
+### Single comics
+An idea marked "single comic" is ONE square panel with everything in it, not a strip. During the Reels-only phase, turn it into a Reel with `reel.py` and just that one panel, `--per 7` (a slow push-in), so the whole joke stays on screen long enough to read.
+
 ### Where ideas come from
 1. Anusha's ideas come first. If the Projects tool is available, read the project doc `claude/nobodytoldamma-ideas.md` and take the oldest idea under "Your ideas"; when done, move it to "Used" with the date. Otherwise use `ideas.md` in this branch the same way.
 2. If she has none, use the backup ideas, then invent new ones. Never repeat a topic already in `log.md`.
