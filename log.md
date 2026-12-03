@@ -6,3 +6,4 @@
 | 2026-12-01 | reel (scheduled 8 p.m.) | Breastfeeding: every 3 hours-ish vs every feeling = feed; media in posts/2026-12-02 | 6b0e868f7628ef4d328121c3 |
 | 2026-12-02 | reel (draft for 8 p.m.) | Nobody told me: the mom pooch (Anusha's idea: the stomach's memoir of the baby); media in posts/2026-12-02-b | 6b0f9ae6c64318af52682ddd |
 | 2026-12-03 | reel (draft for 8 p.m., made 2026-12-02 at Anusha's request) | Nobody told me: the pee break (washroom break = abandonment, Anusha's idea); media in posts/2026-12-03 | 6b0fb1b25cc14d2c86cc99b8 |
+| 2026-12-04 | reel (draft for 8 p.m., made 2026-12-03 at Anusha's request) | Nobody told me: the family bed comes with sound effects / "The 3 a.m. mystery" (Anusha's gas idea, as a 5-panel strip); media in posts/2026-12-04 | 6b10f3206393f7b525dd8e26 |
