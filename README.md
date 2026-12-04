@@ -25,10 +25,10 @@ The code expects to live in `/home/claude/sithara` and renders with headless Chr
 
 ## What to post: by weekday (Asia/Kolkata)
 
-**Launch phase, until Sunday 2026-12-20: Reels only, two a day, for reach.** Every post is a Reel, including Sithara Saturday (turn the episode's panels into a Reel with `reel.py`, `--per 2.6`). Keep the panels too, in the same `posts/` folder. From 2026-12-21, the **8 p.m.** slot switches to the table below and the **1 p.m.** slot stays a "Nobody told me" Reel, unless Anusha has said otherwise; mention the switch in that run's summary along with how Reels performed.
+**Launch phase, until Sunday 2026-12-20: Reels only, two a day, for reach.** Every post is a Reel. **Sithara Saturday is paused** (see below), so every slot on every day is a "Nobody told me" comic. Keep the panels too, in the same `posts/` folder. From 2026-12-21, the **8 p.m.** slot switches to the table below and the **1 p.m.** slot stays a "Nobody told me" Reel, unless Anusha has said otherwise; mention the switch in that run's summary along with how Reels performed.
 
 **The two daily slots:**
-- **8 p.m.** (prime slot): draw it first; it gets the oldest unused idea. On Saturdays it is Sithara Saturday.
+- **8 p.m.** (prime slot): draw it first; it gets the oldest unused idea. (Saturdays too, while Sithara is paused.)
 - **1 p.m.**: a "Nobody told me" Reel from the next idea in line.
 - Don't put two posts on the same theme on one day (two bathroom jokes, two 3 a.m. bed jokes, two Nanna-blame jokes). If the next idea clashes with the other slot's idea, take the one after it and leave the clashing one in place for another day.
 
@@ -40,11 +40,13 @@ The code expects to live in `/home/claude/sithara` and renders with headless Chr
 | Wednesday | "Nobody told me" comic (carousel) |
 | Thursday | "Nobody told me" comic (carousel) |
 | Friday | **Reel** |
-| Saturday | **Sithara Saturday**: next unused episode |
+| Saturday | ~~Sithara Saturday~~ paused: "Nobody told me" comic |
 
 Check `log.md` and Buffer `list_posts` for this channel first, **slot by slot**: if a draft or post already exists for today's 1 p.m. or 8 p.m., skip that slot and say so; draw only the missing ones. If both exist, stop and report that (on Sundays, still do the weekly review).
 
-### Sithara Saturday
+### Sithara Saturday: PAUSED
+**Anusha, 2026-12-04: "halt on Sithara… we'll just do Nobody Told Amma."** Don't post, draw or schedule any Sithara episode, on any day, until Anusha says to restart; every slot is a "Nobody told me" comic instead. Baby Sithara still appears in the mom comics as an ordinary baby (no superpowers, no cape). Leave `episodes/sithara/` and the Sithara ideas untouched. The notes below apply only once she restarts the series.
+
 Post the next episode folder under `episodes/sithara/` that is not in `log.md` and not on hold, in folder-number order. Upload its JPEGs in order as a carousel.
 
 **On hold until Anusha confirms (skip them):**
@@ -70,7 +72,7 @@ An idea marked "single comic" is ONE square panel with everything in it, not a s
 ### Where ideas come from
 1. Anusha's ideas come first. If the Projects tool is available, read the project doc `claude/nobodytoldamma-ideas.md` and take the oldest idea under "Your ideas"; when done, move it to "Used" with the date. Otherwise use `ideas.md` in this branch the same way.
 2. If she has none, use the backup ideas, then invent new ones. Never repeat a topic already in `log.md`.
-3. At two a day the bank empties fast. When fewer than 10 unused ideas are left (hers + backup, not counting Sithara), say so in the run message and ask Anusha for more. Invented ideas must still be specific and true-to-life; a generic "moms are tired" joke is not good enough.
+3. At two a day the bank empties fast. When fewer than 10 unused ideas are left (hers + backup "Nobody told me" ideas, not counting Sithara), say so in the run message and ask Anusha for more. Invented ideas must still be specific and true-to-life; a generic "moms are tired" joke is not good enough.
 
 ## Engagement loop: weekly review of what's working and what isn't
 
