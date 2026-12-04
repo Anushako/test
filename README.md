@@ -5,7 +5,8 @@ This branch (`nobodytoldamma`) holds everything the daily drafting agent needs f
 ## Hard rules
 
 - **Never publish.** Create every Buffer post with `saveToDraft: true`. Anusha reviews each draft in Buffer and schedules it herself. Never use `shareNow` or `shareNext`, and never edit a post that is already scheduled or sent.
-- One post per day, drafted for **8:00 p.m. Asia/Kolkata** that same day.
+- **Two posts per day** (Anusha's call, from 2026-12-04), both drafted that same day: one for **1:00 p.m. Asia/Kolkata** and one for **8:00 p.m. Asia/Kolkata**. One draft per slot, never more.
+- Buffer's plan allows 10 scheduled posts at a time. At two a day that fills up fast if Anusha schedules ahead; if `create_post` fails on a limit, stop and tell her.
 - Buffer organization "My organization" `6b0e712df5182f5708fcee84`, Instagram channel `nobodytoldamma` `6b0e72998541f09ecb051a70` (business account).
 - Instagram images must be JPEG, 1080×1080. Reels: MP4, 1080×1920, H.264.
 - No real people, brands or copyrighted characters. No medical or sleep-safety advice. Keep it kind: the joke is on the situation, never on the baby or on other moms.
@@ -24,7 +25,12 @@ The code expects to live in `/home/claude/sithara` and renders with headless Chr
 
 ## What to post: by weekday (Asia/Kolkata)
 
-**Launch phase, until Sunday 2026-12-20: Reels only, every day, for reach.** Every post is a Reel, including Sithara Saturday (turn the episode's panels into a Reel with `reel.py`, `--per 2.6`). Keep the panels too, in the same `posts/` folder. From 2026-12-21, switch to the table below unless Anusha has said otherwise, and mention the switch in that run's summary along with how Reels performed.
+**Launch phase, until Sunday 2026-12-20: Reels only, two a day, for reach.** Every post is a Reel, including Sithara Saturday (turn the episode's panels into a Reel with `reel.py`, `--per 2.6`). Keep the panels too, in the same `posts/` folder. From 2026-12-21, the **8 p.m.** slot switches to the table below and the **1 p.m.** slot stays a "Nobody told me" Reel, unless Anusha has said otherwise; mention the switch in that run's summary along with how Reels performed.
+
+**The two daily slots:**
+- **8 p.m.** (prime slot): draw it first; it gets the oldest unused idea. On Saturdays it is Sithara Saturday.
+- **1 p.m.**: a "Nobody told me" Reel from the next idea in line.
+- Don't put two posts on the same theme on one day (two bathroom jokes, two 3 a.m. bed jokes, two Nanna-blame jokes). If the next idea clashes with the other slot's idea, take the one after it and leave the clashing one in place for another day.
 
 | Day | Post |
 |---|---|
@@ -36,7 +42,7 @@ The code expects to live in `/home/claude/sithara` and renders with headless Chr
 | Friday | **Reel** |
 | Saturday | **Sithara Saturday**: next unused episode |
 
-Check `log.md` first. If today already has a draft, stop and report that.
+Check `log.md` and Buffer `list_posts` for this channel first, **slot by slot**: if a draft or post already exists for today's 1 p.m. or 8 p.m., skip that slot and say so; draw only the missing ones. If both exist, stop and report that (on Sundays, still do the weekly review).
 
 ### Sithara Saturday
 Post the next episode folder under `episodes/sithara/` that is not in `log.md` and not on hold, in folder-number order. Upload its JPEGs in order as a carousel.
@@ -64,13 +70,15 @@ An idea marked "single comic" is ONE square panel with everything in it, not a s
 ### Where ideas come from
 1. Anusha's ideas come first. If the Projects tool is available, read the project doc `claude/nobodytoldamma-ideas.md` and take the oldest idea under "Your ideas"; when done, move it to "Used" with the date. Otherwise use `ideas.md` in this branch the same way.
 2. If she has none, use the backup ideas, then invent new ones. Never repeat a topic already in `log.md`.
+3. At two a day the bank empties fast. When fewer than 10 unused ideas are left (hers + backup, not counting Sithara), say so in the run message and ask Anusha for more. Invented ideas must still be specific and true-to-life; a generic "moms are tired" joke is not good enough.
 
 ## Engagement loop: weekly review of what's working and what isn't
 
 - `performance.md` holds the running history. Read its **What's working** section every day before choosing an idea: when two ideas are equally good, pick the one closer to what's working.
 - **Every Sunday run, before drawing:**
   1. `list_posts` for this channel, `status: ["sent"]`, the last 21 days, `includeMetrics: true`; also `get_aggregated_post_metrics` for the last 7 days vs the 7 days before. Metrics refresh about once a day, so posts from the last 24 hours are too new to judge: list them but don't rank them.
-  2. Per post, record views, reach, average watch time (Reels), reactions, comments, shares, saves, follows and engagement rate. Tag each post with its traits: topic, Amma comic vs Sithara, single comic vs strip, number of panels, Reel length, hook (first panel), caption question.
+  2. Per post, record views, reach, average watch time (Reels), reactions, comments, shares, saves, follows and engagement rate. Tag each post with its traits: time slot (1 p.m. / 8 p.m.), topic, Amma comic vs Sithara, single comic vs strip, number of panels, Reel length, hook (first panel), caption question.
+  2b. Compare the 1 p.m. and 8 p.m. slots (average reach, shares, follows), and say whether two a day is growing followers faster than one a day did or just splitting the same reach. If the 1 p.m. slot is clearly weaker after two weeks, suggest a different time or going back to one a day.
   3. Work out **what's working** (top 3 posts and the traits they share, with numbers) and **what isn't** (bottom 3, and the likely reason). Shares, saves and follows count more than likes: they're what spreads a new account. Don't call a pattern until at least 3 posts share the trait; with fewer, call it "early signal".
   4. **Act on it:** in the project doc `claude/nobodytoldamma-ideas.md`, move backup ideas that match the winners to the top and mark them ⭐, add 3 new ideas that build on the winners, and drop or rework ideas like the losers. Never reorder or edit "Your ideas" (Anusha's own); just say which of hers fit the pattern. If a format change would help (shorter Reels, more single comics, a different hook), note it in `performance.md` under **Try next week** and follow it.
   5. Update `performance.md` (metrics table, What's working, What's not, Try next week, follower count trend) and write the same weekly report to the project doc `claude/nobodytoldamma-weekly-report.md`, newest week on top.
@@ -92,12 +100,12 @@ An idea marked "single comic" is ONE square panel with everything in it, not a s
 
 ## Publishing media and creating the draft
 
-1. Never overwrite or delete anything already under `posts/` (scheduled posts still point at those files). If today's folder already exists, use `posts/YYYY-MM-DD-b/` instead.
-   Save files to `posts/YYYY-MM-DD/` (`01.jpg`, `02.jpg`… or `reel.mp4`) plus `caption.txt`.
+1. Never overwrite or delete anything already under `posts/` (scheduled posts still point at those files). Folders: the **8 p.m.** post goes in `posts/YYYY-MM-DD/`, the **1 p.m.** post in `posts/YYYY-MM-DD-1pm/`. If that folder already exists, add `-b` (e.g. `posts/YYYY-MM-DD-1pm-b/`).
+   Save files there (`01.jpg`, `02.jpg`… or `reel.mp4`) plus `caption.txt`.
 2. Commit and push to `nobodytoldamma` (`git -C /home/claude/test -c push.negotiate=true push origin nobodytoldamma`).
 3. Check each URL returns HTTP 200: `https://raw.githubusercontent.com/Anushako/test/nobodytoldamma/posts/YYYY-MM-DD/01.jpg`.
-4. `create_post`: `channelId` above, `schedulingType: "automatic"`, `saveToDraft: true`, `mode: "customScheduled"`, `dueAt: "YYYY-MM-DDT20:00:00+05:30"`, `text`: the caption, `metadata.instagram: {type: "post", shouldShareToFeed: true}` for images or `{type: "reel", shouldShareToFeed: true}` for a Reel, `assets`: `[{image: {url, metadata: {altText}}}, …]` or `[{video: {url}}]`. Alt text describes each panel in one sentence.
-5. Append a row to `log.md` (date, type, title, Buffer post id) and push.
+4. `create_post`: `channelId` above, `schedulingType: "automatic"`, `saveToDraft: true`, `mode: "customScheduled"`, `dueAt: "YYYY-MM-DDT20:00:00+05:30"` (8 p.m. slot) or `"YYYY-MM-DDT13:00:00+05:30"` (1 p.m. slot), `text`: the caption, `metadata.instagram: {type: "post", shouldShareToFeed: true}` for images or `{type: "reel", shouldShareToFeed: true}` for a Reel, `assets`: `[{image: {url, metadata: {altText}}}, …]` or `[{video: {url}}]`. Alt text describes each panel in one sentence.
+5. Append a row to `log.md` (date, type with the slot, e.g. "reel (draft for 1 p.m.)", title, Buffer post id) and push. One row per post.
 
 ## Caption style
 
@@ -105,4 +113,4 @@ Hook in the first line; 2–4 short lines in Amma's voice (warm, wry, a little s
 
 ## Run summary
 
-End each run with a short summary: what was drafted, for which time, the Buffer post id, and anything Anusha should check.
+End each run with a short summary covering both slots: what was drafted for 1 p.m. and for 8 p.m., the Buffer post ids, and anything Anusha should check (including a low idea bank).
