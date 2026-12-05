@@ -10,3 +10,17 @@
 | 2026-12-04 | reel (draft for 1 p.m., first day of two Reels a day) | Nobody told me: the crying comes with a committee / "The 3 a.m. committee" (Anusha's devil/angel single comic, devil line kept as written); media in posts/2026-12-04-1pm | 6b123f8b5d26d3b54c031b22 |
 | 2026-12-05 | reel (draft for 1 p.m., made 2026-12-04 at Anusha's request) | Nobody told me: the ₹3,000 toy vs a steel tumbler and the box it came in / "The 3,000-rupee toy" (backup ⭐ idea); media in posts/2026-12-05-1pm | 6b1287489f5d4e7bb86ae642 |
 | 2026-12-05 | reel (draft for 8 p.m., made 2026-12-04 at Anusha's request; replaces Sithara Saturday, Sithara paused) | Nobody told me: every relative is a baby expert / "Yes, aunty." (backup ⭐ relatives' advice idea, twist: socks in this heat); media in posts/2026-12-05 | 6b1287489f5d4e7bb86ae66b |
+| 2026-12-06 | reel (draft for 1 p.m., weekly batch made 2026-12-05) | Nobody told me about mom brain. / "Mom brain"; media in posts/2026-12-06-1pm | pending |
+| 2026-12-06 | reel (draft for 8 p.m., weekly batch made 2026-12-05) | What's faster than the speed of light? 💡 / "Faster than light"; media in posts/2026-12-06 | pending |
+| 2026-12-07 | reel (draft for 1 p.m., weekly batch made 2026-12-05) | Nobody told me pregnancy comes with a free gift. / "The free gift"; media in posts/2026-12-07-1pm | pending |
+| 2026-12-07 | reel (draft for 8 p.m., weekly batch made 2026-12-05) | Nobody told me she's an angel… for Nanna. / "Angel for Nanna"; media in posts/2026-12-07 | pending |
+| 2026-12-08 | reel (draft for 1 p.m., weekly batch made 2026-12-05) | Nobody told me hot chai is a myth. / "Hot chai (a myth)"; media in posts/2026-12-08-1pm | pending |
+| 2026-12-08 | reel (draft for 8 p.m., weekly batch made 2026-12-05) | Nobody told me my best friends would be moms I've never met. / "My 2 a.m. friends"; media in posts/2026-12-08 | pending |
+| 2026-12-09 | reel (draft for 1 p.m., weekly batch made 2026-12-05) | "Sleep when the baby sleeps," they said. / "Sleep when she sleeps"; media in posts/2026-12-09-1pm | pending |
+| 2026-12-09 | reel (draft for 8 p.m., weekly batch made 2026-12-05) | Nobody told me about growth spurts. / "Growth spurt week"; media in posts/2026-12-09 | pending |
+| 2026-12-10 | reel (draft for 1 p.m., weekly batch made 2026-12-05) | Nobody told me lunch would be at 4 p.m. / "Lunch at 4"; media in posts/2026-12-10-1pm | pending |
+| 2026-12-10 | reel (draft for 8 p.m., weekly batch made 2026-12-05) | Nobody told me babies come with their own weather. / "Her own weather"; media in posts/2026-12-10 | pending |
+| 2026-12-11 | reel (draft for 1 p.m., weekly batch made 2026-12-05) | Nobody told me everyone would ask the same question. / "The question"; media in posts/2026-12-11-1pm | pending |
+| 2026-12-11 | reel (draft for 8 p.m., weekly batch made 2026-12-05) | Nobody told me I'd have to wait my turn to be cranky. / "Wait your turn"; media in posts/2026-12-11 | pending |
+| 2026-12-12 | reel (draft for 1 p.m., weekly batch made 2026-12-05) | Nobody told me leaving the house is a 45-minute mission. / "The 45-minute mission"; media in posts/2026-12-12-1pm | pending |
+| 2026-12-12 | reel (draft for 8 p.m., weekly batch made 2026-12-05) | Nobody told me crying comes as a multiple-choice question. / "Hungry or sleepy?"; media in posts/2026-12-12 | pending |
