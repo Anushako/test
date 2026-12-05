@@ -4,7 +4,8 @@ This branch (`nobodytoldamma`) holds everything the daily drafting agent needs f
 
 ## Hard rules
 
-- **Never publish.** Create every Buffer post with `saveToDraft: true`. Anusha reviews each draft in Buffer and schedules it herself. Never use `shareNow` or `shareNext`, and never edit a post that is already scheduled or sent.
+- **Never publish directly.** Create every Buffer post with `saveToDraft: true`. Never use `shareNow` or `shareNext`, and never edit or delete a post that is already scheduled or sent.
+- **Weekly flow (Anusha's call, 2026-12-05):** she reviews each week's drafts once; anything she leaves in Buffer drafts is approved. Only the **scheduler run** (see *Weekly flow* below) may turn those drafts into scheduled posts, at their planned slot time, after her review window. Anything she deleted stays deleted; any caption she edited is kept as she left it.
 - **Two posts per day** (Anusha's call, from 2026-12-04), both drafted that same day: one for **1:00 p.m. Asia/Kolkata** and one for **8:00 p.m. Asia/Kolkata**. One draft per slot, never more.
 - Buffer's plan allows 10 scheduled posts at a time. At two a day that fills up fast if Anusha schedules ahead; if `create_post` fails on a limit, stop and tell her.
 - Buffer organization "My organization" `6b0e712df5182f5708fcee84`, Instagram channel `nobodytoldamma` `6b0e72998541f09ecb051a70` (business account).
@@ -42,7 +43,7 @@ The code expects to live in `/home/claude/sithara` and renders with headless Chr
 | Friday | **Reel** |
 | Saturday | ~~Sithara Saturday~~ paused: "Nobody told me" comic |
 
-Check `log.md` and Buffer `list_posts` for this channel first, **slot by slot**: if a draft or post already exists for today's 1 p.m. or 8 p.m., skip that slot and say so; draw only the missing ones. If both exist, stop and report that (on Sundays, still do the weekly review).
+Check `log.md` and Buffer `list_posts` for this channel first, **slot by slot**: if a draft or post already exists for a slot, skip that slot and say so; draw only the missing ones.
 
 ### Sithara Saturday: PAUSED
 **Anusha, 2026-12-04: "halt on Sithara… we'll just do Nobody Told Amma."** Don't post, draw or schedule any Sithara episode, on any day, until Anusha says to restart; every slot is a "Nobody told me" comic instead. Baby Sithara still appears in the mom comics as an ordinary baby (no superpowers, no cape). Leave `episodes/sithara/` and the Sithara ideas untouched. The notes below apply only once she restarts the series.
@@ -74,10 +75,30 @@ An idea marked "single comic" is ONE square panel with everything in it, not a s
 2. If she has none, use the backup ideas, then invent new ones. Never repeat a topic already in `log.md`.
 3. At two a day the bank empties fast. When fewer than 10 unused ideas are left (hers + backup "Nobody told me" ideas, not counting Sithara), say so in the run message and ask Anusha for more. Invented ideas must still be specific and true-to-life; a generic "moms are tired" joke is not good enough.
 
+## Weekly flow (from 2026-12-05)
+
+Anusha wants to touch this once a week in December. Two scheduled tasks run it:
+
+**1. Weekly batch: Saturday 7:35 a.m. Asia/Kolkata**
+1. Weekly review first (Engagement loop below): last 7 days of metrics, update `performance.md`, the project docs, and steer the ideas list.
+2. Plan the coming Sunday–Saturday: 14 slots (1 p.m. + 8 p.m. each day). Anusha's own ideas take the 8 p.m. slots first (oldest first); backups fill the rest, preferring what's working; no two same-theme posts on one day, and keep near-duplicates a few days apart. Skip any slot that already has a draft/post. Sithara stays paused.
+3. Draw all of them (parallel sub-agents are fine: each draws into `/home/claude/sithara/batch/<folder>/` and never touches git or Buffer). Look at every panel yourself before uploading.
+4. Copy into `posts/<folder>/`, commit, push, check every media URL returns 200, create one Buffer **draft** per slot, log each id in `log.md` with "weekly batch made YYYY-MM-DD", push again. Move used ideas to "Used" in the ideas doc.
+5. Send Anusha ONE message: the weekly report (under 12 lines) + the week's table (day, slot, title, one-line premise) + "Delete any draft you don't want (or edit its caption) in Buffer: **Sun–Wed by 6:30 p.m. today, Thu–Sat by Wednesday 6:30 p.m.** Anything left gets scheduled." Send all the Reels with SendUserFile. Also send a push notification with the same headline.
+6. If fewer than 14 ideas will be left for the following week, say so in the message and ask for more.
+
+**2. Scheduler: Saturday and Wednesday 6:35 p.m. Asia/Kolkata**
+- Saturday: schedule the drafts for Sunday–Wednesday of the coming week. Wednesday: schedule the drafts for Thursday–Saturday of the current week.
+- Only touch drafts whose ids are in `log.md` as weekly-batch drafts, in this channel, still in status `draft`, with a planned slot inside that window and still in the future. Keep their current text and media (Anusha may have edited them). Use `edit_post` with `saveToDraft: false`, `mode: "customScheduled"`, and `dueAt` = the logged slot time (`YYYY-MM-DDT13:00:00+05:30` or `T20:00:00+05:30`). Then `get_post` to confirm status `scheduled` and the right time.
+- If a draft is missing from Buffer, Anusha deleted it: skip that slot and note it. Never recreate it.
+- Buffer allows **10 scheduled posts at a time**. Count scheduled posts first; never exceed 10. If something won't fit, schedule what fits in date order and report the rest.
+- Never `shareNow`/`shareNext`, never touch any other post or channel, never delete anything. If a conversion fails, retry once, then stop and notify Anusha with exactly what failed.
+- Append "scheduled YYYY-MM-DD by scheduler" to each logged row you scheduled (or "skipped: deleted by Anusha"), push, and send one short push notification only if something failed or was skipped; otherwise a one-line message.
+
 ## Engagement loop: weekly review of what's working and what isn't
 
 - `performance.md` holds the running history. Read its **What's working** section every day before choosing an idea: when two ideas are equally good, pick the one closer to what's working.
-- **Every Sunday run, before drawing:**
+- **Every Saturday batch run, before drawing:**
   1. `list_posts` for this channel, `status: ["sent"]`, the last 21 days, `includeMetrics: true`; also `get_aggregated_post_metrics` for the last 7 days vs the 7 days before. Metrics refresh about once a day, so posts from the last 24 hours are too new to judge: list them but don't rank them.
   2. Per post, record views, reach, average watch time (Reels), reactions, comments, shares, saves, follows and engagement rate. Tag each post with its traits: time slot (1 p.m. / 8 p.m.), topic, Amma comic vs Sithara, single comic vs strip, number of panels, Reel length, hook (first panel), caption question.
   2b. Compare the 1 p.m. and 8 p.m. slots (average reach, shares, follows), and say whether two a day is growing followers faster than one a day did or just splitting the same reach. If the 1 p.m. slot is clearly weaker after two weeks, suggest a different time or going back to one a day.
