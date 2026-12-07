@@ -5,8 +5,8 @@ This branch (`nobodytoldamma`) holds everything the daily drafting agent needs f
 ## Hard rules
 
 - **Never publish directly.** Create every Buffer post with `saveToDraft: true`. Never use `shareNow` or `shareNext`, and never edit or delete a post that is already scheduled or sent.
-- **Weekly flow (Anusha's call, 2026-12-05):** she reviews each week's drafts once; anything she leaves in Buffer drafts is approved. Only the **scheduler run** (see *Weekly flow* below) may turn those drafts into scheduled posts, at their planned slot time, after her review window. Anything she deleted stays deleted; any caption she edited is kept as she left it.
-- **Two posts per day** (Anusha's call, from 2026-12-04), both drafted that same day: one for **1:00 p.m. Asia/Kolkata** and one for **8:00 p.m. Asia/Kolkata**. One draft per slot, never more.
+- **Weekly flow (Anusha's call, 2026-12-05; one task since 2026-12-07):** she reviews each week's drafts once; anything she leaves in Buffer drafts is approved. Only the **daily morning check** (see *Weekly flow* below) may turn a draft into a scheduled post: that day's logged weekly-batch drafts, at their slot time. Anything she deleted stays deleted; any caption she edited is kept as she left it.
+- **Two posts per day** (Anusha's call, from 2026-12-04), drawn in the Saturday batch: one for **1:00 p.m. Asia/Kolkata** and one for **8:00 p.m. Asia/Kolkata**. One draft per slot, never more.
 - Buffer's plan allows 10 scheduled posts at a time. At two a day that fills up fast if Anusha schedules ahead; if `create_post` fails on a limit, stop and tell her.
 - Buffer organization "My organization" `6b0e712df5182f5708fcee84`, Instagram channel `nobodytoldamma` `6b0e72998541f09ecb051a70` (business account).
 - Instagram images must be JPEG, 1080×1080. Reels: MP4, 1080×1920, H.264.
@@ -75,25 +75,28 @@ An idea marked "single comic" is ONE square panel with everything in it, not a s
 2. If she has none, use the backup ideas, then invent new ones. Never repeat a topic already in `log.md`.
 3. At two a day the bank empties fast. When fewer than 10 unused ideas are left (hers + backup "Nobody told me" ideas, not counting Sithara), say so in the run message and ask Anusha for more. Invented ideas must still be specific and true-to-life; a generic "moms are tired" joke is not good enough.
 
-## Weekly flow (from 2026-12-05)
+## Weekly flow (from 2026-12-05; one task from 2026-12-07)
 
-Anusha wants to touch this once a week in December. Two scheduled tasks run it:
+Anusha wants to touch this once a week in December. **One scheduled task** ("Nobody Told Amma daily run", 7:35 a.m. Asia/Kolkata every day) runs it. There is no separate scheduler task: on 2026-12-06 the planned Sat/Wed scheduler didn't exist, so both Reels that day stayed drafts and never posted. Anusha asked on 2026-12-07 for a single task and as few messages as possible.
 
-**1. Weekly batch: Saturday 7:35 a.m. Asia/Kolkata**
-1. Weekly review first (Engagement loop below): last 7 days of metrics, update `performance.md`, the project docs, and steer the ideas list.
-2. Plan the coming Sunday–Saturday: 14 slots (1 p.m. + 8 p.m. each day). Anusha's own ideas take the 8 p.m. slots first (oldest first); backups fill the rest, preferring what's working; no two same-theme posts on one day, and keep near-duplicates a few days apart. Skip any slot that already has a draft/post. Sithara stays paused.
+**A. Every day: morning check (schedules that day's posts)**
+For each of today's slots (1 p.m., 8 p.m.):
+- Already scheduled or sent: nothing to do.
+- A draft whose id is in `log.md` as a weekly-batch draft (or one Anusha asked to have scheduled), still status `draft`, slot still in the future: `edit_post` with `saveToDraft: false`, `mode: "customScheduled"`, `dueAt` = the slot time (`YYYY-MM-DDT13:00:00+05:30` or `T20:00:00+05:30`). Keep its current text and media exactly (she may have edited them). Then `get_post` to confirm status `scheduled` at the right time. Append "scheduled YYYY-MM-DD by daily run" to its log row.
+- Logged but gone from Buffer: Anusha deleted it. Skip the slot, append "skipped: deleted by Anusha". Never recreate it.
+- Slot time already passed: leave the draft, append "missed: run was late", notify Anusha.
+- No logged draft at all for the slot: draw one as below and save it as a **draft only** (unreviewed, so it isn't scheduled); notify Anusha it's waiting for her.
+- Buffer allows **10 scheduled posts at a time**. Count scheduled posts first; never exceed 10.
+- Never `shareNow`/`shareNext`, never touch any other post or channel, never delete anything. If a step fails, retry once, then stop and notify Anusha with exactly what failed.
+- On days other than Saturday, send **nothing** unless something needs Anusha (one push notification then). No daily recap and no re-sending Reels she already got.
+
+**B. Saturday: weekly review + batch** (after the morning check)
+1. Weekly review first (Engagement loop below): last 7 days of metrics, update `performance.md`, the project docs, and steer the ideas list. Saturday is the only review day.
+2. Plan the coming Sunday–Saturday: 14 slots (1 p.m. + 8 p.m. each day). Skip any slot that already has a draft/post. Use ready-made Reels that never went out first: `posts/spare/` and any logged draft marked "missed" (move a missed draft to its new slot with `edit_post`, keeping `saveToDraft: true`, its text and media, and log it under the new date). Then Anusha's own ideas take the 8 p.m. slots (oldest first); backups fill the rest, preferring what's working; no two same-theme posts on one day, and keep near-duplicates a few days apart. Sithara stays paused.
 3. Draw all of them (parallel sub-agents are fine: each draws into `/home/claude/sithara/batch/<folder>/` and never touches git or Buffer). Look at every panel yourself before uploading.
 4. Copy into `posts/<folder>/`, commit, push, check every media URL returns 200, create one Buffer **draft** per slot, log each id in `log.md` with "weekly batch made YYYY-MM-DD", push again. Move used ideas to "Used" in the ideas doc.
-5. Send Anusha ONE message: the weekly report (under 12 lines) + the week's table (day, slot, title, one-line premise) + "Delete any draft you don't want (or edit its caption) in Buffer: **Sun–Wed by 6:30 p.m. today, Thu–Sat by Wednesday 6:30 p.m.** Anything left gets scheduled." Send all the Reels with SendUserFile. Also send a push notification with the same headline.
+5. Send Anusha ONE message: the weekly report (under 12 lines) + the week's table (day, slot, title, one-line premise) + "Delete any draft you don't want, or edit its caption, in Buffer. Anything left goes out on its day." Send all the Reels with SendUserFile. Also send one push notification with the same headline.
 6. If fewer than 14 ideas will be left for the following week, say so in the message and ask for more.
-
-**2. Scheduler: Saturday and Wednesday 6:35 p.m. Asia/Kolkata**
-- Saturday: schedule the drafts for Sunday–Wednesday of the coming week. Wednesday: schedule the drafts for Thursday–Saturday of the current week.
-- Only touch drafts whose ids are in `log.md` as weekly-batch drafts, in this channel, still in status `draft`, with a planned slot inside that window and still in the future. Keep their current text and media (Anusha may have edited them). Use `edit_post` with `saveToDraft: false`, `mode: "customScheduled"`, and `dueAt` = the logged slot time (`YYYY-MM-DDT13:00:00+05:30` or `T20:00:00+05:30`). Then `get_post` to confirm status `scheduled` and the right time.
-- If a draft is missing from Buffer, Anusha deleted it: skip that slot and note it. Never recreate it.
-- Buffer allows **10 scheduled posts at a time**. Count scheduled posts first; never exceed 10. If something won't fit, schedule what fits in date order and report the rest.
-- Never `shareNow`/`shareNext`, never touch any other post or channel, never delete anything. If a conversion fails, retry once, then stop and notify Anusha with exactly what failed.
-- Append "scheduled YYYY-MM-DD by scheduler" to each logged row you scheduled (or "skipped: deleted by Anusha"), push, and send one short push notification only if something failed or was skipped; otherwise a one-line message.
 
 ## Engagement loop: weekly review of what's working and what isn't
 
@@ -136,4 +139,4 @@ Hook in the first line; 2–4 short lines in Amma's voice (warm, wry, a little s
 
 ## Run summary
 
-End each run with a short summary covering both slots: what was drafted for 1 p.m. and for 8 p.m., the Buffer post ids, and anything Anusha should check (including a low idea bank).
+Saturday: the one batch message above. Other days: silent unless something needs Anusha (a failure, a missed or deleted-slot problem, a fallback draft waiting for her, a low idea bank), and then one push notification with what she needs to do.
