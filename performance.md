@@ -1,6 +1,6 @@
 # Performance notes
 
-Updated every Saturday by the weekly batch run (see README, Engagement loop; moved from Sunday on 2026-12-07). Newest review on top in each section.
+Updated every Sunday by the weekly run (see README, Engagement loop). Newest review on top in each section.
 
 ## Followers
 | Week ending | Followers | Change | Note |
