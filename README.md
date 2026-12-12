@@ -10,7 +10,7 @@ This branch (`nobodytoldamma`) holds everything the daily drafting agent needs f
 - Buffer's plan allows 10 scheduled posts at a time. At two a day that fills up fast if Anusha schedules ahead; if `create_post` fails on a limit, stop and tell her.
 - Buffer organization "My organization" `6b0e712df5182f5708fcee84`, Instagram channel `nobodytoldamma` `6b0e72998541f09ecb051a70` (business account).
 - Instagram images must be JPEG, 1080×1080. Reels: MP4, 1080×1920, H.264.
-- No real people, brands or copyrighted characters. No medical or sleep-safety advice. Keep it kind: the joke is on the situation, never on the baby or on other moms.
+- No real people, brands or copyrighted characters. Exception: when Anusha's idea note OKs a brand name (e.g. "Google", 2026-12-12), say the name in the text and caption, but never draw its logo, colours or pages. No medical or sleep-safety advice. Keep it kind: the joke is on the situation, never on the baby or on other moms.
 
 ## Setup at the start of each run
 
