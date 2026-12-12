@@ -5,6 +5,7 @@ Updated every Sunday by the weekly run (see README, Engagement loop). Newest rev
 ## Followers
 | Week ending | Followers | Change | Note |
 |---|---|---|---|
+| 2026-12-12 | 7 | +7 since launch | From Anusha (Buffer doesn't report the count). About 10,100 reach across 18 measured posts (to 12 Dec), so roughly 1 follow per 1,400 people reached. |
 | 2026-12-06 | not available | – | Buffer doesn't report the follower count for this account, and tracks "follows" only on image posts (0 from the launch carousel). Asked Anusha for the number from the profile so the trend can start next Sunday. |
 
 ## Posts

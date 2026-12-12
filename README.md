@@ -145,7 +145,7 @@ If a step fails, retry once, then stop and notify Anusha with exactly what faile
 
 ## Caption style
 
-Hook in the first line; 2–4 short lines in Amma's voice (warm, wry, a little sleep-deprived; an occasional Telugu word like *kanna* is fine); end with a question that invites moms to share their own story; then 8–12 hashtags such as `#nobodytoldamma #newmom #momlife #motherhood #momcomics #parentinghumor #indianmom #firsttimemom #momsofinstagram`. Never write `#` before a number in captions (Instagram turns "#1" into a hashtag); write "No. 1". Sithara Saturday captions start with "Sithara Saturday 🦸‍♀️" and the episode name. Few emojis.
+Hook in the first line; 2–4 short lines in Amma's voice (warm, wry, a little sleep-deprived; an occasional Telugu word like *kanna* is fine); end with a question that invites moms to share their own story; then **at most 5 hashtags** (Instagram's limit per post and Reel since December 2025), always including `#nobodytoldamma`, e.g. `#nobodytoldamma #momlife #newmom #momcomics #indianmom`. Never write `#` before a number in captions (Instagram turns "#1" into a hashtag); write "No. 1". Sithara Saturday captions start with "Sithara Saturday 🦸‍♀️" and the episode name. Few emojis.
 
 ## Run summary
 
