@@ -63,12 +63,15 @@ Sithara rules: 18-month-old who can't talk; secret superhero nobody knows about;
 3–5 square panels about the funny, true, unglamorous side of new motherhood, from Amma's point of view. Panel 1 caption starts with "Nobody told me…"; the last panel is the punchline. `kit/launch.py` is the template (night tint, captions, handle tag on every panel). Amma, Nanna and baby Sithara appear as an ordinary family here (no superpowers).
 
 ### Reels
-Draw a new 3–4 panel comic (either kind), then:
-`python3 /home/claude/sithara/reel.py posts/YYYY-MM-DD/reel.mp4 "<short title>" p1.png p2.png p3.png --end /home/claude/sithara/nobodytoldamma-profile.png`
-Reels are silent (Buffer can't add Instagram music); the title sits above the panels. Use `--per 2.6` for quick gags with many panels. Hook: the first panel must make sense on its own in under 2 seconds.
+Draw a new 3–4 panel comic (either kind), then build the silent Reel in the batch folder and add sound into `posts/`:
+`python3 /home/claude/sithara/reel.py /home/claude/sithara/batch/<folder>/silent.mp4 "<short title>" p1.png p2.png p3.png --end /home/claude/sithara/nobodytoldamma-profile.png`
+`python3 /home/claude/sithara/sound.py /home/claude/sithara/batch/<folder>/silent.mp4 posts/<folder>/reel.mp4 --panels 3 [--per 2.6] [--cue T:EFFECT ...]`
+The title sits above the panels. Use `--per 2.6` for quick gags with many panels, and pass the same `--per` and panel count to `sound.py` so the sounds line up. Hook: the first panel must make sense on its own in under 2 seconds.
+
+**Every Reel gets sound (Anusha's pick, 2026-12-13: "Use the music one").** `sound.py` adds an original, synthesised soundtrack: a light ukulele-style tune plus comic effects. By default that's a soft whoosh at each panel change, a "ba-dum-tss" 0.9 s into the last panel and a ding on the follow card. Add 1–2 effects that fit the comic with `--cue T:EFFECT`, timed to the panel where it happens (panel k starts at (k−1) × per seconds). Available effects: `pop` (a word appears), `boing` (stretch or bounce), `clang` (utensils), `tear` (paper rips), `snore`. Don't add music or sounds from anywhere else. Check that `ffprobe` shows both a video and an audio stream before uploading. The ready-made Reels in `posts/spare/` and older posts are silent: when reusing a spare, make a sound version in its new folder with `sound.py` (never overwrite the original).
 
 ### Single comics
-An idea marked "single comic" is ONE square panel with everything in it, not a strip. During the Reels-only phase, turn it into a Reel with `reel.py` and just that one panel, `--per 7` (a slow push-in), so the whole joke stays on screen long enough to read.
+An idea marked "single comic" is ONE square panel with everything in it, not a strip. During the Reels-only phase, turn it into a Reel with `reel.py` and just that one panel, `--per 4.5` (a slow push-in), then `sound.py` with `--panels 1 --per 4.5`.
 
 ### Where ideas come from
 1. Anusha's ideas come first, **drawn in her words** (Anusha, 2026-12-12: "I want them to be my ideas more than your inputs"). Keep her structure, lines and punchline, fix spelling only, and build the caption from her own line. Don't add twists, extra panels, new jokes or lines of your own; when she gives only a line, use it as the text and draw the situation plainly. Change only what a rule requires (no medical advice, no logos, nothing exposed, no choking hazards, "No. 1" not "#1" in captions), and name each such change in the Sunday message. If the Projects tool is available, read the project doc `claude/nobodytoldamma-ideas.md` and take the oldest idea under "Your ideas"; when done, move it to "Used" with the date. Otherwise use `ideas.md` in this branch the same way.
