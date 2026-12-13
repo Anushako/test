@@ -26,3 +26,4 @@
 | 2026-12-12 | reel (draft for 8 p.m., weekly batch made 2026-12-05) | Nobody told me crying comes as a multiple-choice question. / "Hungry or sleepy?"; media in posts/2026-12-12 | 6b1372b3791eaf0af2423d8d (scheduled by Anusha) |
 | 2026-12-13 | reel (1 p.m., moved by Anusha from 2026-12-06) | Nobody told me about mom brain. / "Mom brain"; media in posts/2026-12-06-1pm | 6b137292791eaf0af24232b0 (scheduled by Anusha) |
 | 2026-12-13 | reel (8 p.m., moved by Anusha from 2026-12-06) | What's faster than the speed of light? 💡 / "Faster than light"; media in posts/2026-12-06 | 6b137293a9e9f3efc0f24dc4 (scheduled by Anusha) |
+| 2026-12-14 | reel (draft for 1 p.m., weekly batch made 2026-12-13) | Moms do a mini-medicine degree. / "The mini-medicine degree" (Anusha's idea, her lines; PCM/Colicaid with disclaimer); media in posts/2026-12-14-1pm | 6b1e05b7576400542850a3ce |
