@@ -1,7 +1,8 @@
 """Add an original soundtrack to a Reel made by reel.py: a light ukulele-style music bed plus comic sound effects.
 
 usage:
-  python3 sound.py IN.mp4 OUT.mp4 --panels N [--per 3.2] [--no-music] [--no-default-cues] [--cue T:EFFECT ...]
+  python3 sound.py IN.mp4 OUT.mp4 --panels N [--per S] [--no-music] [--no-default-cues] [--cue T:EFFECT ...]
+  (leave out --per and it is worked out from the video length: (length - 2.5 s end card) / panels)
 
 Effects: whoosh pop boing rimshot ding clang tear snore
 Default cues (timed to reel.py's layout: N panels of --per seconds, then a 2.5 s end card):
@@ -282,7 +283,7 @@ def build_track(dur, panels, per, with_music=True, default_cues=True, cues=()):
 
 def main():
     args = sys.argv[1:]
-    opts = {"--panels": None, "--per": "3.2"}
+    opts = {"--panels": None, "--per": None}
     cues = []
     with_music, default_cues = True, True
     rest = []
@@ -311,7 +312,9 @@ def main():
         sys.exit(__doc__)
     src, out = rest
     dur = duration_of(src)
-    track = build_track(dur, int(opts["--panels"]), float(opts["--per"]), with_music, default_cues, cues)
+    panels = int(opts["--panels"])
+    per = float(opts["--per"]) if opts["--per"] else (dur - 2.5) / panels
+    track = build_track(dur, panels, per, with_music, default_cues, cues)
     tmp = tempfile.mkdtemp()
     wav = os.path.join(tmp, "track.wav")
     wavfile.write(wav, SR, track)
