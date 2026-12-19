@@ -26,7 +26,9 @@ The code expects to live in `/home/claude/sithara` and renders with headless Chr
 
 ## What to post: by weekday (Asia/Kolkata)
 
-**Launch phase, until Sunday 2026-12-20: Reels only, two a day, for reach.** Every post is a Reel. **Sithara Saturday is paused** (see below), so every slot on every day is a "Nobody told me" comic. Keep the panels too, in the same `posts/` folder. From 2026-12-21, the **8 p.m.** slot switches to the table below and the **1 p.m.** slot stays a "Nobody told me" Reel, unless Anusha has said otherwise; mention the switch in that run's summary along with how Reels performed.
+**Reels only, two a day (Anusha, 2026-12-20: "Keep reels itself": no switch to carousels on 2026-12-21; the weekday carousel table below is retired).** **Slot times from 2026-12-22 (Anusha, 2026-12-20): 1 p.m. and 5 p.m.** The 8 p.m. slot lost to 1 p.m. two weeks running (avg reach 230 vs 607, 1 share vs 17), so the second slot moves to 5 p.m. as a test; folders for it are `posts/YYYY-MM-DD-5pm/`. Anusha's own ideas take the **1 p.m.** slot (now the strongest). Read "8 p.m." below as "the second slot".
+
+**Was: Launch phase, until Sunday 2026-12-20: Reels only, two a day, for reach.** Every post is a Reel. **Sithara Saturday is paused** (see below), so every slot on every day is a "Nobody told me" comic. Keep the panels too, in the same `posts/` folder. From 2026-12-21, the **8 p.m.** slot switches to the table below and the **1 p.m.** slot stays a "Nobody told me" Reel, unless Anusha has said otherwise; mention the switch in that run's summary along with how Reels performed.
 
 **The two daily slots:**
 - **8 p.m.** (prime slot): draw it first; it gets the oldest unused idea. (Saturdays too, while Sithara is paused.)
@@ -83,6 +85,8 @@ An idea marked "single comic" is ONE square panel with everything in it, not a s
 Anusha wants to touch this once a week. **One scheduled task** ("Nobody Told Amma Sunday run", 7:35 a.m. Asia/Kolkata every **Sunday**) runs it. Nothing runs Monday–Saturday; Anusha schedules posts in Buffer herself during the week. (History: on 2026-12-06 a planned Sat/Wed scheduler task didn't exist, so both Reels that day stayed drafts and never posted. On 2026-12-07 Anusha scheduled 7–12 Dec herself and moved the weekly run to Sunday.)
 
 Buffer allows **10 scheduled posts at a time**, so a week of 14 can't all be scheduled at once. Anusha tops up midweek. Whatever she leaves in drafts is picked up on Sunday.
+
+**Never schedule a draft that is less than 3 days old** (Anusha hasn't had a chance to review it), even if it is logged as a weekly-batch draft. **2026-12-20:** Anusha started the Sunday run early (00:42 IST) and it finished all three steps; drafts for 22–27 Dec are logged "weekly batch made 2026-12-20 early". The 7:35 a.m. run on 2026-12-20 should do nothing (no scheduling, no review, no drawing, no message). Next normal run: Sunday 2026-12-27.
 
 Each Sunday run does three things, in this order:
 
