@@ -4,7 +4,7 @@ usage:
   python3 sound.py IN.mp4 OUT.mp4 --panels N [--per S] [--no-music] [--no-default-cues] [--cue T:EFFECT ...]
   (leave out --per and it is worked out from the video length: (length - 2.5 s end card) / panels)
 
-Effects: whoosh pop boing rimshot ding clang tear snore
+Effects: whoosh pop boing rimshot ding clang tear snore monkey slide
 Default cues (timed to reel.py's layout: N panels of --per seconds, then a 2.5 s end card):
   a soft whoosh at each panel change, a "ba-dum-tss" rimshot 0.9 s into the last panel,
   and a ding on the end card. Extra --cue T:EFFECT entries add effects at T seconds.
@@ -182,10 +182,48 @@ def fx_snore():
     return out * 1.4
 
 
+def _vowel(f0a, f0b, dur, formants):
+    n = int(dur * SR)
+    t = secs(n)
+    f0 = f0a + (f0b - f0a) * t / dur
+    ph = np.cumsum(f0) / SR
+    src = 2 * (ph % 1) - 1 + 0.05 * rng.uniform(-1, 1, n)
+    out = sum(g * bandpass(src, f * 0.8, f * 1.2) for f, g in formants)
+    env = np.minimum(1, t / 0.02) * np.minimum(1, (dur - t) / 0.04)
+    return out * env
+
+
+def fx_monkey():
+    """A cartoon 'ooh-ooh-aah-aah' (synthesised vowels, rising pitch)."""
+    oo = [(320, 1.0), (800, 0.5)]
+    aa = [(750, 1.0), (1150, 0.7)]
+    sylls = [(oo, 380, 520, 0.16), (oo, 400, 560, 0.16), (aa, 520, 760, 0.22), (aa, 560, 820, 0.22)]
+    out = np.zeros(int(1.1 * SR))
+    t0 = 0.0
+    for fm, a, b, d in sylls:
+        s = int(t0 * SR)
+        sig = _vowel(a, b, d, fm)
+        out[s:s + len(sig)] += sig
+        t0 += d + 0.05
+    return out / (np.abs(out).max() + 1e-9)
+
+
+def fx_slide(dur=0.7):
+    """Slide whistle going up."""
+    n = int(dur * SR)
+    t = secs(n)
+    f = 500 * (1600 / 500) ** (t / dur) * (1 + 0.012 * np.sin(2 * np.pi * 6 * t))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    sig = np.sin(ph) + 0.15 * np.sin(2 * ph) + 0.03 * rng.uniform(-1, 1, n)
+    env = np.minimum(1, t / 0.03) * np.minimum(1, (dur - t) / 0.06)
+    return sig * env
+
+
 FX = {"whoosh": fx_whoosh, "pop": fx_pop, "boing": fx_boing, "rimshot": fx_rimshot,
-      "ding": fx_ding, "clang": fx_clang, "tear": fx_tear, "snore": fx_snore}
+      "ding": fx_ding, "clang": fx_clang, "tear": fx_tear, "snore": fx_snore,
+      "monkey": fx_monkey, "slide": fx_slide}
 FX_GAIN = {"whoosh": 0.14, "pop": 0.35, "boing": 0.4, "rimshot": 0.55, "ding": 0.3,
-           "clang": 0.4, "tear": 0.45, "snore": 0.5}
+           "clang": 0.4, "tear": 0.45, "snore": 0.5, "monkey": 0.45, "slide": 0.3}
 
 
 # ---------- music bed ----------
@@ -264,7 +302,7 @@ def build_track(dur, panels, per, with_music=True, default_cues=True, cues=()):
         if s >= n:
             continue
         mix[s:e] += sig[: e - s]
-        if name in ("rimshot", "boing", "clang", "tear", "snore"):
+        if name in ("rimshot", "boing", "clang", "tear", "snore", "monkey", "slide"):
             d0, d1 = max(0, s - int(0.05 * SR)), min(n, s + int(0.9 * SR))
             duck[d0:d1] = np.minimum(duck[d0:d1], 0.45)
     if with_music:
